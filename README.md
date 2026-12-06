@@ -16,3 +16,5 @@ python -m jupyterlab
 ```
 
 В Windows PowerShell для активации окружения используйте `.\.venv\Scripts\Activate.ps1`. В Jupyter откройте `01_training.ipynb` и выполните ячейки сверху вниз. Ноутбук сам прочитает CSV из бакета
+
+`02_pipeline.ipynb` можно запустить в чистом ядре. Он читает данные заново, объединяет предобработку и дерево в sklearn Pipeline, сохраняет его в `artifacts/model.pkl` и сверяет прогнозы до и после загрузки
