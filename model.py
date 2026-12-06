@@ -1,6 +1,11 @@
+import pickle
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 from sklearn.tree import DecisionTreeRegressor
 
@@ -22,6 +27,23 @@ def make_regressor():
     return DecisionTreeRegressor(
         criterion="absolute_error", max_depth=7, min_samples_leaf=20, random_state=42,
     )
+
+
+def make_pipeline():
+    return Pipeline([
+        ("preprocess", make_preprocessor()),
+        ("tree", make_regressor()),
+    ])
+
+
+def save_pipeline(pipeline, path):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=path.parent) as directory:
+        temporary = Path(directory) / path.name
+        with temporary.open("wb") as file:
+            pickle.dump(pipeline, file, protocol=pickle.HIGHEST_PROTOCOL)
+        temporary.replace(path)  # Новый файл появляется после полной записи
 
 
 def price_errors(actual, predicted):
