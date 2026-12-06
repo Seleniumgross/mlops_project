@@ -18,3 +18,7 @@ python -m jupyterlab
 В Windows PowerShell для активации окружения используйте `.\.venv\Scripts\Activate.ps1`. В Jupyter откройте `01_training.ipynb` и выполните ячейки сверху вниз. Ноутбук сам прочитает CSV из бакета
 
 `02_pipeline.ipynb` можно запустить в чистом ядре. Он читает данные заново, объединяет предобработку и дерево в sklearn Pipeline, сохраняет его в `artifacts/model.pkl` и сверяет прогнозы до и после загрузки
+
+## Пакетное обучение
+
+Для одного запуска без Jupyter выполните `python train.py`. В Docker эту же работу выполняет сервис `train`. Команда `docker compose run --build --rm train` выведет метрики и положит `model.pkl` в именованный том `models`
