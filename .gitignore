@@ -12,6 +12,8 @@ artifacts/
 *.pkl
 data/
 *.csv
+!/streamlit/predictions_march.csv
+!/streamlit/predictions_september.csv
 *.log
 .DS_Store
 .idea/
