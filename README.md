@@ -11,6 +11,7 @@
 | [docker/](docker/) | [docker/Dockerfile.train](docker/Dockerfile.train) для обучения и [docker/Dockerfile.api](docker/Dockerfile.api) для API. Оба сервиса запускает [compose.yaml](compose.yaml) из корня проекта |
 | [notebooks/](notebooks/) | Три тетрадки с расчётами и выводами. Порядок запуска указан ниже |
 | [tests/](tests/) | Проверки данных в [tests/test_data.py](tests/test_data.py), пайплайна и API в [tests/test_pipeline.py](tests/test_pipeline.py) |
+| [.github/workflows/](.github/workflows/) | [.github/workflows/tests.yml](.github/workflows/tests.yml) запускает тесты при каждом push и pull request |
 | [requirements/](requirements/) | Все библиотеки и их версии в [requirements/all.txt](requirements/all.txt). Комментарии поясняют, где используется каждая группа |
 
 ## С чего начать
