@@ -1,3 +1,0 @@
--r model.txt
-boto3==1.40.50
-python-dotenv==1.1.1

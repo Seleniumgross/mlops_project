@@ -1,4 +1,0 @@
--r model.txt
-fastapi==0.116.1
-pydantic==2.11.9
-uvicorn==0.35.0

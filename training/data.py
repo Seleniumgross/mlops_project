@@ -9,7 +9,7 @@ from sklearn.model_selection import GroupShuffleSplit
 
 
 def read_listings():
-    load_dotenv(Path(__file__).with_name(".env"))
+    load_dotenv(Path(__file__).resolve().parents[1] / ".env")
     s3 = boto3.client(
         "s3",
         endpoint_url=os.getenv("S3_ENDPOINT_URL", "https://storage.yandexcloud.net"),
