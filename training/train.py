@@ -1,8 +1,8 @@
 import os
 from pathlib import Path
 
-from data import prepare_listings, read_listings, split_by_listing
-from model import FEATURES, make_pipeline, price_errors, save_pipeline
+from training.data import prepare_listings, read_listings, split_by_listing
+from training.model import FEATURES, make_pipeline, price_errors, save_pipeline
 
 
 def main():
@@ -18,7 +18,8 @@ def main():
     errors = price_errors(test["price"], predicted)
     print(f"MAE = {errors['MAE']:.2f}, RMSE = {errors['RMSE']:.2f}")
 
-    path = Path(os.getenv("MODEL_PATH", "artifacts/model.pkl"))
+    project = Path(__file__).resolve().parents[1]
+    path = Path(os.getenv("MODEL_PATH", project / "artifacts" / "model.pkl"))
     save_pipeline(pipeline, path)
     print(f"Модель сохранена в {path}")
 

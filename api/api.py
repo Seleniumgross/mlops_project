@@ -25,7 +25,8 @@ class Listing(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    path = Path(os.getenv("MODEL_PATH", "artifacts/model.pkl"))
+    project = Path(__file__).resolve().parents[1]
+    path = Path(os.getenv("MODEL_PATH", project / "artifacts" / "model.pkl"))
     with path.open("rb") as file:
         app.state.pipeline = pickle.load(file)
     yield

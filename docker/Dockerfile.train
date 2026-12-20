@@ -1,0 +1,8 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY requirements/all.txt ./requirements/
+RUN python -m pip install --no-cache-dir -r requirements/all.txt
+
+COPY training/ ./training/
+CMD ["python", "-u", "-m", "training.train"]
