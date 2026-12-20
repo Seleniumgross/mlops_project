@@ -10,6 +10,7 @@
 | [api/](api/) | Обработчик запроса в [api/api.py](api/api.py) и пример объявления в [api/example.json](api/example.json) |
 | [docker/](docker/) | [docker/Dockerfile.train](docker/Dockerfile.train) для обучения и [docker/Dockerfile.api](docker/Dockerfile.api) для API. Оба сервиса запускает [compose.yaml](compose.yaml) из корня проекта |
 | [notebooks/](notebooks/) | Три тетрадки с расчётами и выводами. Порядок запуска указан ниже |
+| [streamlit/](streamlit/) | Интерфейс [streamlit/app.py](streamlit/app.py) и два CSV с прогнозами за март и сентябрь |
 | [tests/](tests/) | Проверки данных в [tests/test_data.py](tests/test_data.py), пайплайна и API в [tests/test_pipeline.py](tests/test_pipeline.py) |
 | [.github/workflows/](.github/workflows/) | [.github/workflows/tests.yml](.github/workflows/tests.yml) запускает тесты при каждом push и pull request |
 | [requirements/](requirements/) | Все библиотеки и их версии в [requirements/all.txt](requirements/all.txt). Комментарии поясняют, где используется каждая группа |
@@ -82,9 +83,17 @@ python -m jupyterlab
 2. [notebooks/02_pipeline.ipynb](notebooks/02_pipeline.ipynb) - проверьте, что прогнозы совпадают до и после загрузки `artifacts/model.pkl`
 3. [notebooks/03_mlflow.ipynb](notebooks/03_mlflow.ipynb) - сравните два запуска MLflow в последней ячейке. Параметры, метрики и модели сохраняются в `artifacts/mlruns`
 
-## Как запустить тесты
+## Как сравнить прогнозы в Streamlit
 
-Ключи S3 и Docker для тестов не нужны
+Streamlit и тесты работают без ключей S3 и Docker
+
+```bash
+streamlit run streamlit/app.py
+```
+
+Откройте [localhost:8501](http://localhost:8501). На экране уже есть сравнение за март и сентябрь. Чтобы сравнить свои выборки, загрузите слева два CSV со столбцом `predicted_price`
+
+## Как запустить тесты
 
 ```bash
 pytest
