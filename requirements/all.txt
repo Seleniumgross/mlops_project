@@ -15,6 +15,7 @@ fastapi==0.116.1
 pydantic==2.11.9
 uvicorn==0.35.0
 
-# Тетрадки Jupyter
+# Тетрадки Jupyter и сравнение экспериментов в MLflow
 jupyterlab==4.4.7
 ipykernel==6.30.1
+mlflow==3.5.1
